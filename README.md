@@ -8,6 +8,34 @@ A project that attempts to predict the number of total Barons a team will secure
 
 ## Univariate Analysis
 
+<iframe
+  src="univariate analyses/player_iqr.html"
+  width="800"
+  height="300"
+  frameborder="0"
+></iframe>
+
+<iframe
+  src="univariate analyses/player_univariate.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+<iframe
+  src="univariate analyses/team_iqr.html"
+  width="800"
+  height="300"
+  frameborder="0"
+></iframe>
+
+<iframe
+  src="univariate analyses/team_univariate.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 ## Bivariate Analysis
 
 ## Interesting Aggregates
