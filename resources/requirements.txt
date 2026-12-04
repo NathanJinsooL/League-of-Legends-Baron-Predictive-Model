@@ -6,3 +6,4 @@ scikit-learn
 xgboost
 nbformat>=4.2.0
 statsmodels
+tabulate
