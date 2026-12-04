@@ -13,6 +13,7 @@ A project that attempts to predict the number of total Barons a team will secure
   width="1000"
   height="300"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
 <iframe
@@ -20,6 +21,7 @@ A project that attempts to predict the number of total Barons a team will secure
   width="1000"
   height="600"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
 <iframe
@@ -27,6 +29,7 @@ A project that attempts to predict the number of total Barons a team will secure
   width="1000"
   height="300"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
 <iframe
@@ -34,6 +37,7 @@ A project that attempts to predict the number of total Barons a team will secure
   width="1000"
   height="600"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
 ## Bivariate Analysis
