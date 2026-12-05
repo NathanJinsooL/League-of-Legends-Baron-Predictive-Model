@@ -1,3 +1,5 @@
+# League of Legends Baron Predictive Model
+
 ## Introduction
 *League of Legends* centers around two teams pushing waves of minions in order to destroy the enemy team's home base, their "nexus." A crucial component to this goal is whether or not a team can defeat an objective called "Baron Nashor," or "Baron" for short. Defeating this objective grants the team and their minions a buff, allowing them to more easily push towards their opponent's nexus. However, because the buff is so crucial for deciding a match, teams must be extremely careful and prepared when contesting for Baron.
 
@@ -43,6 +45,8 @@ After assigning proper datattypes, I dropped partially complete observations fro
 
 Player Performances Dataset:
 
+
+
 | gameid                | datacompleteness   | league   |   year | split   |   playoffs | date                |   game |   patch |   participantid | side   | position   | playername   | playerid                                  | teamname                 | teamid                                  |   firstPick | champion   | ban1   | ban2    | ban3   | ban4   | ban5   |   gamelength |   result |   kills |   deaths |   assists |   teamkills |   teamdeaths |   doublekills |   triplekills |   quadrakills |   pentakills |   firstblood |   firstbloodkill |   firstbloodassist |   firstbloodvictim |   team kpm |   ckpm |   barons |   opp_barons |   inhibitors |   opp_inhibitors |   damagetochampions |     dpm |   damageshare |   damagetakenperminute |   damagemitigatedperminute |   damagetotowers |   wardsplaced |    wpm |   wardskilled |   wcpm |   controlwardsbought |   visionscore |   vspm |   totalgold |   earnedgold |   earned gpm |   earnedgoldshare |   goldspent |   total cs |   minionkills |   monsterkills |   monsterkillsownjungle |   monsterkillsenemyjungle |   cspm |   goldat10 |   xpat10 |   csat10 |   opp_goldat10 |   opp_xpat10 |   opp_csat10 |   golddiffat10 |   xpdiffat10 |   csdiffat10 |   killsat10 |   assistsat10 |   deathsat10 |   opp_killsat10 |   opp_assistsat10 |   opp_deathsat10 |   goldat15 |   xpat15 |   csat15 |   opp_goldat15 |   opp_xpat15 |   opp_csat15 |   golddiffat15 |   xpdiffat15 |   csdiffat15 |   killsat15 |   assistsat15 |   deathsat15 |   opp_killsat15 |   opp_assistsat15 |   opp_deathsat15 |   goldat20 |   xpat20 |   csat20 |   opp_goldat20 |   opp_xpat20 |   opp_csat20 |   golddiffat20 |   xpdiffat20 |   csdiffat20 |   killsat20 |   assistsat20 |   deathsat20 |   opp_killsat20 |   opp_assistsat20 |   opp_deathsat20 |   goldat25 |   xpat25 |   csat25 |   opp_goldat25 |   opp_xpat25 |   opp_csat25 |   golddiffat25 |   xpdiffat25 |   csdiffat25 |   killsat25 |   assistsat25 |   deathsat25 |   opp_killsat25 |   opp_assistsat25 |   opp_deathsat25 |
 |:----------------------|:-------------------|:---------|-------:|:--------|-----------:|:--------------------|-------:|--------:|----------------:|:-------|:-----------|:-------------|:------------------------------------------|:-------------------------|:----------------------------------------|------------:|:-----------|:-------|:--------|:-------|:-------|:-------|-------------:|---------:|--------:|---------:|----------:|------------:|-------------:|--------------:|--------------:|--------------:|-------------:|-------------:|-----------------:|-------------------:|-------------------:|-----------:|-------:|---------:|-------------:|-------------:|-----------------:|--------------------:|--------:|--------------:|-----------------------:|---------------------------:|-----------------:|--------------:|-------:|--------------:|-------:|---------------------:|--------------:|-------:|------------:|-------------:|-------------:|------------------:|------------:|-----------:|--------------:|---------------:|------------------------:|--------------------------:|-------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|
 | ESPORTSTMNT01_2690210 | complete           | LCKC     |   2022 | Spring  |          0 | 2022-01-10 07:44:08 |      1 |   12.01 |               1 | Blue   | top        | Soboro       | oe:player:38e0af7278d6769d0c81d7c4b47ac1e | HANJIN BRION Challengers | oe:team:fa3d687a87bcae80362f784a7da571d |           1 | Renekton   | Karma  | Caitlyn | Syndra | Thresh | Lulu   |         1713 |        0 |       2 |        3 |         2 |           9 |           19 |             0 |             0 |             0 |            0 |            0 |                0 |                  0 |                  0 |     0.3152 | 0.9807 |        0 |            0 |            0 |                0 |               15768 | 552.294 |     0.278784  |               1072.4   |                    777.793 |             1528 |             8 | 0.2802 |             6 | 0.2102 |                    5 |            26 | 0.9107 |       10934 |         7164 |      250.928 |          0.253859 |       10275 |        231 |           220 |             11 |                     nan |                       nan | 8.0911 |       3228 |     4909 |       89 |           3176 |         4953 |           81 |             52 |          -44 |            8 |           0 |             0 |            0 |               0 |                 0 |                0 |       5025 |     7560 |      135 |           4634 |         7215 |          121 |            391 |          345 |           14 |           0 |             1 |            0 |               0 |                 1 |                0 |       6506 |     9853 |      172 |           6338 |        10200 |          171 |            168 |         -347 |            1 |           0 |             1 |            1 |               0 |                 2 |                0 |       8462 |    11754 |      212 |           7857 |        12279 |          203 |            605 |         -525 |            9 |           0 |             1 |            1 |               0 |                 2 |                0 |
@@ -51,7 +55,11 @@ Player Performances Dataset:
 | ESPORTSTMNT01_2690210 | complete           | LCKC     |   2022 | Spring  |          0 | 2022-01-10 07:44:08 |      1 |   12.01 |               4 | Blue   | bot        | Gamin        | oe:player:998b3e49b01ecc41eacc392477a98cf | HANJIN BRION Challengers | oe:team:fa3d687a87bcae80362f784a7da571d |           1 | Samira     | Karma  | Caitlyn | Syndra | Thresh | Lulu   |         1713 |        0 |       2 |        4 |         2 |           9 |           19 |             0 |             0 |             0 |            0 |            1 |                0 |                  1 |                  0 |     0.3152 | 0.9807 |        0 |            0 |            0 |                0 |               11106 | 389.002 |     0.196358  |                463.853 |                    218.879 |             1579 |            12 | 0.4203 |             6 | 0.2102 |                    4 |            25 | 0.8757 |       10605 |         6835 |      239.405 |          0.242201 |       10425 |        226 |           208 |             18 |                     nan |                       nan | 7.9159 |       3600 |     3103 |       78 |           3304 |         2838 |           90 |            296 |          265 |          -12 |           1 |             1 |            0 |               0 |                 0 |                0 |       5461 |     4591 |      115 |           6254 |         5934 |          149 |           -793 |        -1343 |          -34 |           2 |             1 |            2 |               3 |                 3 |                0 |       7306 |     6266 |      153 |           8516 |         8611 |          223 |          -1210 |        -2345 |          -70 |           2 |             1 |            2 |               3 |                 4 |                0 |       9356 |     8287 |      199 |          10644 |        10292 |          284 |          -1288 |        -2005 |          -85 |           2 |             1 |            2 |               3 |                 4 |                0 |
 | ESPORTSTMNT01_2690210 | complete           | LCKC     |   2022 | Spring  |          0 | 2022-01-10 07:44:08 |      1 |   12.01 |               5 | Blue   | sup        | Loopy        | oe:player:e9741b3a238723ea6380ef2113fae63 | HANJIN BRION Challengers | oe:team:fa3d687a87bcae80362f784a7da571d |           1 | Leona      | Karma  | Caitlyn | Syndra | Thresh | Lulu   |         1713 |        0 |       1 |        5 |         6 |           9 |           19 |             0 |             0 |             0 |            0 |            1 |                1 |                  0 |                  0 |     0.3152 | 0.9807 |        0 |            0 |            0 |                0 |                3663 | 128.301 |     0.0647631 |                475.026 |                    490.123 |                0 |            29 | 1.0158 |            14 | 0.4904 |                   11 |            69 | 2.4168 |        6678 |         2908 |      101.856 |          0.103054 |        6395 |         42 |            42 |              0 |                     nan |                       nan | 1.4711 |       2678 |     2161 |       16 |           2150 |         2748 |           15 |            528 |         -587 |            1 |           1 |             1 |            0 |               0 |                 0 |                1 |       3836 |     3588 |       28 |           3393 |         4085 |           21 |            443 |         -497 |            7 |           1 |             2 |            2 |               0 |                 6 |                2 |       4785 |     4776 |       33 |           4371 |         5679 |           25 |            414 |         -903 |            8 |           1 |             2 |            2 |               0 |                 7 |                2 |       5840 |     6424 |       39 |           5341 |         6738 |           27 |            499 |         -314 |           12 |           1 |             3 |            2 |               0 |                 7 |                2 |
 
+
+
 Team Summaries Dataset:
+
+
 
 | gameid                | datacompleteness   | league   |   year | split   |   playoffs | date                |   game |   patch |   participantid | side   | position   | teamname                 | teamid                                  |   firstPick | ban1    | ban2         | ban3         | ban4     | ban5    |   pick1 |   pick2 |   pick3 |   pick4 |   pick5 |   gamelength |   result |   kills |   deaths |   assists |   teamkills |   teamdeaths |   doublekills |   triplekills |   quadrakills |   pentakills |   firstblood |   firstbloodkill |   firstbloodassist |   firstbloodvictim |   team kpm |   ckpm |   firstdragon |   dragons |   opp_dragons |   elementaldrakes |   opp_elementaldrakes |   infernals |   mountains |   clouds |   oceans |   chemtechs |   hextechs |   dragons (type unknown) |   elders |   opp_elders |   firstherald |   heralds |   opp_heralds |   void_grubs |   opp_void_grubs |   firstbaron |   barons |   opp_barons |   atakhans |   opp_atakhans |   firsttower |   towers |   opp_towers |   firstmidtower |   firsttothreetowers |   turretplates |   opp_turretplates |   inhibitors |   opp_inhibitors |   damagetochampions |     dpm |   damageshare |   damagetakenperminute |   damagemitigatedperminute |   damagetotowers |   wardsplaced |    wpm |   wardskilled |   wcpm |   controlwardsbought |   visionscore |   vspm |   totalgold |   earnedgold |   earned gpm |   earnedgoldshare |   goldspent |       gspd |   gpr |   total cs |   minionkills |   monsterkills |   monsterkillsownjungle |   monsterkillsenemyjungle |    cspm |   goldat10 |   xpat10 |   csat10 |   opp_goldat10 |   opp_xpat10 |   opp_csat10 |   golddiffat10 |   xpdiffat10 |   csdiffat10 |   killsat10 |   assistsat10 |   deathsat10 |   opp_killsat10 |   opp_assistsat10 |   opp_deathsat10 |   goldat15 |   xpat15 |   csat15 |   opp_goldat15 |   opp_xpat15 |   opp_csat15 |   golddiffat15 |   xpdiffat15 |   csdiffat15 |   killsat15 |   assistsat15 |   deathsat15 |   opp_killsat15 |   opp_assistsat15 |   opp_deathsat15 |   goldat20 |   xpat20 |   csat20 |   opp_goldat20 |   opp_xpat20 |   opp_csat20 |   golddiffat20 |   xpdiffat20 |   csdiffat20 |   killsat20 |   assistsat20 |   deathsat20 |   opp_killsat20 |   opp_assistsat20 |   opp_deathsat20 |   goldat25 |   xpat25 |   csat25 |   opp_goldat25 |   opp_xpat25 |   opp_csat25 |   golddiffat25 |   xpdiffat25 |   csdiffat25 |   killsat25 |   assistsat25 |   deathsat25 |   opp_killsat25 |   opp_assistsat25 |   opp_deathsat25 |
 |:----------------------|:-------------------|:---------|-------:|:--------|-----------:|:--------------------|-------:|--------:|----------------:|:-------|:-----------|:-------------------------|:----------------------------------------|------------:|:--------|:-------------|:-------------|:---------|:--------|--------:|--------:|--------:|--------:|--------:|-------------:|---------:|--------:|---------:|----------:|------------:|-------------:|--------------:|--------------:|--------------:|-------------:|-------------:|-----------------:|-------------------:|-------------------:|-----------:|-------:|--------------:|----------:|--------------:|------------------:|----------------------:|------------:|------------:|---------:|---------:|------------:|-----------:|-------------------------:|---------:|-------------:|--------------:|----------:|--------------:|-------------:|-----------------:|-------------:|---------:|-------------:|-----------:|---------------:|-------------:|---------:|-------------:|----------------:|---------------------:|---------------:|-------------------:|-------------:|-----------------:|--------------------:|--------:|--------------:|-----------------------:|---------------------------:|-----------------:|--------------:|-------:|--------------:|-------:|---------------------:|--------------:|-------:|------------:|-------------:|-------------:|------------------:|------------:|-----------:|------:|-----------:|--------------:|---------------:|------------------------:|--------------------------:|--------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|---------------:|-------------:|-------------:|------------:|--------------:|-------------:|----------------:|------------------:|-----------------:|
@@ -62,84 +70,265 @@ Team Summaries Dataset:
 | ESPORTSTMNT01_2690227 | complete           | LCKC     |   2022 | Spring  |          0 | 2022-01-10 09:51:16 |      1 |   12.01 |             100 | Blue   | team       | KT Rolster Challengers   | oe:team:b9733b8e8aa341319bbaf1035198a28 |           1 | Syndra  | Caitlyn      | Karma        | Gragas   | Vex     |     nan |     nan |     nan |     nan |     nan |         1972 |        1 |      14 |        5 |        42 |          14 |            5 |             3 |             1 |             0 |            0 |            0 |              nan |                nan |                nan |     0.426  | 0.5781 |             1 |         4 |             1 |                 4 |                     1 |           0 |           1 |        0 |        1 |           0 |          2 |                      nan |        0 |            0 |             0 |         1 |             1 |          nan |              nan |            1 |        1 |            0 |        nan |            nan |            1 |       11 |            2 |               1 |                    1 |              1 |                  4 |            2 |                0 |               67376 | 2049.98 |           nan |                2327.89 |                    1776.27 |            21804 |           119 | 3.6207 |            51 | 1.5517 |                   68 |           264 | 8.0325 |       62868 |        41372 |     1258.78  |               nan |       57615 |  0.165672  |  1.45 |        nan |           874 |            269 |                     nan |                       nan | 34.7769 |      15466 |    19600 |      368 |          15569 |        18787 |          355 |           -103 |          813 |           13 |           0 |             0 |            1 |               1 |                 1 |                0 |      24795 |    31342 |      560 |          23604 |        29044 |          545 |           1191 |         2298 |           15 |           3 |             8 |            1 |               1 |                 1 |                3 |      33717 |    41577 |      752 |          31973 |        39291 |          738 |           1744 |         2286 |           14 |           3 |             8 |            1 |               1 |                 1 |                3 |      43989 |    52441 |      912 |          39844 |        49909 |          907 |           4145 |         2532 |            5 |           5 |            12 |            2 |               2 |                 1 |                5 |
 
 
+
+
 ## Univariate Analysis
 
-
-
 <iframe
-  src="univariate analyses/player_iqr.html"
-  width="1000"
+  src="assets/univariate analyses/player_killsat20_distr.html"
+  width="300"
   height="300"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
 
-<iframe
-  src="univariate analyses/player_univariate.html"
-  width="1000"
-  height="600"
-  frameborder="0"
-  style="display: block; margin: 0 auto;"
-></iframe>
+Above is a graph that shows us the distribution of kills players earn by 20 minutes across all matches. The mean sits at 1.29, while the actual median sits at 1. The median sitting below the mean indicates that the vast majority of players tend to get 0-1 kills by 20 minutes in the game, indicating that in most professional games, player tend to play safer and make less mistakes. The mean is only slightly above median, indicating that in rare cases, certain players rack up high amounts of kills before 20 minutes.
 
 <iframe
-  src="univariate analyses/team_iqr.html"
-  width="1000"
+  src="assets/univariate analyses/team_goldddiffat20_distr.html"
+  width="300"
   height="300"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
 
-<iframe
-  src="univariate analyses/team_univariate.html"
-  width="1000"
-  height="600"
-  frameborder="0"
-  style="display: block; margin: 0 auto;"
-></iframe>
+The graph above shows us the distribution of gold differences at 20 minutes across all games teams play in. The mean sits exactly at 0.0, which makes sense, since for each game, there are two teams, and these two teams have opposite gold differentials. This mean of 0.0 indicates that there are no matches where only one team is missing the gold differential stat, and ensure our data is sane. The symmetric normal curve centered around x= 0 also shows us that most teams are relatively even in terms of gold by 20 minutes.
 
 ## Bivariate Analysis
 
-## Interesting Aggregates
+<iframe
+  src="assets/bivariate analyses/baron_gold20.html"
+  width="300"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
+The graph above categorizes players into groups based on their team's total number of Barons and compares each group with the amount of gold the players in that group have by 20 minutes. Thus, it sets number of Barons as the x-axis, and the total amount of gold as the y-axis. The red line connects the median between each group and shows us that overall, the amount of Barons a team scored could not be differentiated greatly based on the amount of gold a player had at 20 minutes.
+
+<iframe
+  src="assets/bivariate analyses/baron_teamgolddiff20.html"
+  width="300"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
+The graph above categorizes teams, not players, into groups based on their total number of Barons and compares each group by their gold difference at 20 minutes. Thus, this graph also sets number of Barons as the x-axis, and the gold difference as the y-axis. Once again, the red line connects the median between each group. The difference in medians and the lack of overlap of IQR range for the 0 and 1 Baron groups shows that gold difference is a good indicator of whether a team will get 0 or 1 Barons. However, beyond the 1 Baron group, the IQR ranges overlap a decent amount, and thus gold difference does as effectively differentiate between groups that score 1 or more Barons.
+
+#### Conclusion of both bivariate analyses:
+
+Doing bivariate analysis revealed a few problems with the player-level data. 
+- Unaccounted role variance: Gold difference on a jungler is much more important than gold difference on a support in most cases (since junglers are designed to secure jungle objectives like Baron Nashor). Although it would be an interesting question to account for roles and see just how much each role affects a team's number of Barons, I run into another problem by trying to using player-level stats to predict a team-level stat. 
+
+- Pseudoreplication: I mapped a team level statistic onto each observation/player, which inflated each team statistic by 5 times (5 players * 1 team statistic). Although this problem of pseudoreplication can be solved by aggregating (sum) team data, I would be recreating data when I could just use team-level statistics.
+
+While I could measure each player's impact on team Barons by pivoting my table based on team roles is an interesting solution, but right now it is not in the scope of the analysis I intend to perform. Instead, I will save this idea for future work, and will instead move forward with only team-level predictors.
+
+In order to determine which team-level predictors to use, I have to figure out whether certain predictors are known before barons or taken, or whether these predictors are created/contributed to because a Baron was already taken. Other the contributions of other variables can also be accounted for with the game's length. Some of these variables include:
+- towers -> the number of towers usually jumps up because Barons were taken, and the minion buff encouraged a team to push hard.
+- kills -> the number of kills across a game usually jumps up due to a team claiming a Baron buff, and thus both contributes to a team's chances of getting a Baron and its total is contributed by getting a Baron.
+- Deaths -> Similar to the number of kills, this number usually inflates after taking a Baron buff.
+- visionscore -> longer games means more warding, thus climbs steadily with game length
+- monsterkills -> longer games means more time to farm, climbs steadily with game length
+- dragons -> longer games means more dragons spawn, and thus climbs pretty consistently with game length
+
+Because Barons only spawn after 20 minutes, we should select variables that only tells information that we would know by 20 minutes (when Baron spawns).
+
+After the revised bivariate analysis, I decided upon the predictors:
+- 'killsat20'
+- 'deathsat20'
+- 'goldat20'
+- 'golddiffat20'
+- 'csat20'
+- 'assistsat20'
+- 'firsttothreetowers'
+- 'firstmidtower'
+- 'xpdiffat20'
+- 'firsttower'
+- 'xpat20'
+- 'heralds'
+
+## Interesting Aggregates: 
+#### Grouping by number of Heralds aggregating Mean Number of Barons
+
+|   heralds |   barons |
+|----------:|---------:|
+|         0 | 0.506827 |
+|         1 | 0.685424 |
+|         2 | 0.839684 |
+
+Teams that get 2 heralds average 0.84 heralds per game, which is around 66% higher than teams who are unable to secure any heralds However, the average sits below 1 across all groups because a large share of teams finish matches with 0 barons. This indicates that number of heralds may be a strong indicator of the number of Barons a team will score.
 
 ## NMAR Analysis
 
+Certain games are missing data for columns like killsat20 and goldat25, which indicates that the game ended before 20 minutes. If I include the game duration in the dataset, then I would be able to prove that this missingness is due to game duration, and it is MAR.
+
+firstmidtower also has some missing values, which occurs for only a single game. This data is could indicate that neither team secured a midtower. In this game (NA1_4456017423), the Blue side team only took 1 tower, and Red side team took no towers. The duration of this game was 1208 seconds, or 20 minutes and 8 seconds. A possibility for this missing value could be that this game ended with a forfeit vote between 20 to 25 minutes or the game was stopped by another external factor. These are the only two ways to end a game without claiming at least 5 towers (2 towers mid + 1 mid inhibitor tower + 2 nexus towers)
+
+Most columns in this dataset should be missing at random, as the 'gamelength' column helps indicate why certain statistics are missing. However, one column that is likely not missing at random(NMAR) is 'url', where missingness may be because a particular match itself was not recorded in an external database that the original raw dataset pulls from.
+
 ## Missingness Dependency
+
+<iframe
+  src="assets/missingness.html"
+  width="300"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
+I conducted a two sample Kolmogorov-Smirnov test to analyze whether the 'goldat20' is missing based on the 'gamelength' predictor. The results of this test gave us an observed KS of 1.0 with a p-value of 0.0000, which indicates that we should reject the possibility of MCAR and MNAR, and instead accept that 'goldat20' is MAR on 'gamelength'. The graph above visualizes this dynamic, as it represents the distribution of 'gamelength' when 'goldat20' is missing or not. Nearly all missing instances of goldat20 sit below the 20 minute line, indicating that values of 'goldat20' are missing because games never reached the 20 minute mark in the first place.
 
 ## Hypothesis Testing
 
+Given that our features in team_predictors are: ['killsat20','deathsat20','goldat20','golddiffat20','goldat25','golddiffat25','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+
+I defined my hypotheses below:
+
+Null: None of the features from among the features in team_predictors has a linear relationship with the number of Baron's a team scores by the end of the game ($\beta_1 = \beta_2 = \dots = \beta_{14} = 0$, so any observed $R^2 > 0$ is due to random chance)..
+
+Alternative: At least one feature from among the features in team_predictors has a linear relationship with the number of Baron's a team scores by the end of the game (at least one $\beta_j \neq 0$).
+
+Test statistic: Multiple Regression $R^2$ (In which higher values provide stronger evidence against $H_0$)
+
+Significance level: $\alpha = 0.05$
+
+I decided upon these hypotheses and test statistic because I want to be sure of some sort of relationship before conducting further analysis. This led me to I decide upon $R^2$ as my test statistic, as it quantifies how much variance a model captures, and it's level can also help me come to a conclusion of the true relationship between the predictors and the outcome.
+
+To test this hypothesis, I fit a linear regression model on the whole dataset and found the $R^2$ across 1000 instances where the number of Barons were shuffled. The observed $R^2$ sat at around 0.1802, and the p-value sat at 0.0000.
+
+<iframe
+  src="assets/missingness.html"
+  width="600"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
+The left graph above reveals that none of the shuffled permutations were able to reach our observed $R^2$, which results in our incredibly low p-value and gives us overwhelming evidence for our alternative hypothesis. The right graph zooms in on the distribution of the simulated nulls, and reveals that the average $R^2$ between the nulls sits at 0.0006, indicating that, under random shuffling, the 12 chosen predictors explain variance by chance. Thus, it confirms that the observed value of 0.1802 is not a result of having many predictors. Therefore, we fail to reject the null hypothesis and conclude that there is a linear relationship between the predictors and the number of Barons.
+
 ## Problem Identification
 
-Prediction Problem: How many Barons will a team score based on certain features/information found before 25 minutes? These features are defined in team_predictors as: ['killsat20','deathsat20','goldat20','golddiffat20','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+Regression Prediction Problem: How many Barons will a team score based on certain features/information found before 25 minutes? 
+
+Response Variable: 'barons' : Number of Barons a team finishes the game with.
+'barons' directly quantifies a teams overall performance when concerning baron kills, and thus is preferable over 'firstbaron', which only really tells us a teams mid-game advantage (since the opposing team can still score future Barons)
+
+Evaluation Metric: RMSE and $R^2$
+I decided upon RMSE and $R^2$ because our problem is a regression problem, and gives us an error metric directly in units of number of Barons. I chose $R^2$ because it provides context on the amount of variance explained by the models, and reveals how much variance the model explains with the given predictors.
+
+Once again, we have only selected predictors that we would be aware of by the 20 minute mark, which is by the time Baron first spawns. These predictors are defined in team_predictors as:
+['killsat20','deathsat20','goldat20','golddiffat20','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+
+I also dropped out games that lasted less than 20 minutes, since Baron did not spawn at all. Imputing a value would create impossible values when a game never reached the 20 minute mark. This left is us with a dataset with 
 
 ## Baseline Prediction Model
 
+For a baseline model, I ran another linear regression model, this time splitting the entire dataset into train and test sets. The training set contains 80% of the data, while the testing set contains 20% of the data. I created a pipeline that first imputed missing values with the median, then fit a linear regression model on the X_train. Afterwards, I found the naive baseline and calculated the necessary evaluation metrics below.
+
+Predictors used: ['killsat20','deathsat20','goldat20','golddiffat20','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+9 quantitative predictors
+3 qualitative binary predictors
+- These binary predictors were encoded 1 for yes, 0 for no
+
+Naive Mean Test RMSE: 0.7313
+Baseline Train RMSE:  0.6557
+Baseline Test RMSE:   0.6593
+Baseline Train R^2:   0.1772
+Baseline Test R^2:    0.1867
+
+Overall, this model does not perform too well. The low $R^2$ is understandable, as a matches are usually volatile and an early lead can be completely lost due to bad decisionmaking past 20 minutes. However, the main concern is that it is only somewhat better than the naive baseline, with only a 0.08 difference in RMSE. The most concerning problem, however is that the linear regression model predicts non discrete outcomes and negative outcomes, which do not make sense. The graph below shows this trend.
+
+<iframe
+  src="assets/baseline_residuals.html"
+  width="300"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
 ## Final Model
 
-#### Feature Engineering
+For my final model, I decided to choose an XGBoost model with optimized parameters found using GridSearchCV with 5-Fold CV. XGBoost is a decision tree method where the tree model is built by boosting, or training on the residuals of the previous tree. 5-Fold CV is a method in the training data is split into 5 different part/folds, and each model with different hyperparameters is trained on 4 parts/folds of the data and validated on 1 part/fold. As 5-Fold CV compares different models, it cycles them through differnt parts of the data, ensuring that by the end, each fold is used as a validation set.
 
-Kills/deaths/assists provide useful information that we can lose if we only look at one at a time. For instance, kills alone do not determine whether a team is leading, we need to know the number of deaths in order to determine whether a team with high kills is in the lead, or whether the game is particularly bloody. Additionally, number of assists help us gauge how much a team is roaming and how often group fights vs. solokills are occurring. Thus, we need to engineer new features that allow us to analyze ratios between kills, deaths, and assists to ensure that when XGBoost chooses a split, it is choosing a split on kill/death balance and fight participation instead of approximating these values from raw counts. However, it is important to note that botlane is a duo lane, and can contribute to number of assists without indicating roaming/group play. Thus assists are not a pure measure of team-coordinated play.
+Because my outcome is a discrete non-negative number, I needed XGBRegressor to work as a Poisson regression model. Normally, regression decision trees find the mean of all values in a leaf, which would result in decimal outcomes that do not make sense. So I set the 'objective' parameter of the XGBRegressor to 'count:poisson'
+
+#### Feature Engineering
 
 2 engineered features:
 - $\text{kdaat20} = (\text{killsat20} + \text{assistsat20}) / (\text{deathsat20} + 1)$
 - $\text{assistsperkillat20} = \text{assistsat20} / (\text{killsat20} + 1)$
 
-We don't need to worry about correlation between other predictors because XGBoost and other tree models choose splits greedily. However, it will choose correlated features arbitrarily, and will result in problems with interpretation rather than model performance. Currently, I am more concerned with prediction accuracy rather than interpretability, and won't drop the correlted features. A lot of features that are correlated are related to economy and number of kills (golddiffat20, goldat20, killsat20, xpdiffat20, assistsat20). Althought golddiffat20 and goldat20 are highly correlated, they indicate two different metrics, particularly golddiffat20 indicates how much stronger a team is, while goldat20 indicates the actual strength the team is at. This difference is important, because Baron can only be contested if the team has enough items, which requires a certain amoutn of gold and xp in the first place to be strong enough to take Baron without wasting game time. Thus, the correlated features will be kept as is.
+We engineered these features because kills/deaths/assists provide useful information that can be lost if we only look at one at a time. For instance, kills alone do not determine whether a team is leading, we need to know the number of deaths in order to determine whether a team with high kills is in the lead, or whether the game is particularly bloody. Additionally, number of assists help us gauge how much a team is roaming and how often group fights vs. solokills are occurring. Thus, we need to engineer new features that allow us to analyze ratios between kills, deaths, and assists to ensure that when XGBoost chooses a split, it is choosing a split on kill/death balance and fight participation instead of approximating these values from raw counts. However, it is important to note that botlane is a duo lane, and can contribute to number of assists without indicating roaming/group play. Thus assists are not a pure measure of team-coordinated play.
 
+The reason why these features did not improve the model's accuracy as much as they could have is because XGBoost can already somewhat approximate ratios between kills, deaths, and assists when supplied with hundreds of trees. Additionally, the SHAP plot below shows that the engineered features are overshadowed by other features in terms of importance (with kdaat20 sitting at #4). However, it did allow the model to run on less features and reduce multicollinearity.
 
+| feature_mode    |   cv_rmse |   train_rmse |   test_rmse |   test_r2 |   best_iteration | best_params                                                              |
+|:----------------|----------:|-------------:|------------:|----------:|-----------------:|:-------------------------------------------------------------------------|
+| raw_only        |  0.648694 |     0.640058 |    0.64605  |  0.219102 |              432 | {'xgb__learning_rate': 0.03, 'xgb__max_depth': 3, 'xgb__subsample': 0.8} |
+| raw_engineered  |  0.648623 |     0.637397 |    0.645194 |  0.221169 |              317 | {'xgb__learning_rate': 0.05, 'xgb__max_depth': 3, 'xgb__subsample': 0.8} |
+| engineered_only |  0.648442 |     0.637569 |    0.645065 |  0.22148  |              314 | {'xgb__learning_rate': 0.05, 'xgb__max_depth': 3, 'xgb__subsample': 0.8} |
 
 #### Testing Hyperparameters with GridCV
 
-I decided to choose learning_rate, max_depth, and subsample as the parameters GridSearchCV will optimize. I also enabled early stopping in order to allow the model to stop once error no longer improves significantly, which will find the most efficient number of boosting rounds to complete. Number of trees/boosting rounds, learning rate, and max depth are the standard 3 hyperparameters to manipulate when trying to balance overfitting/variance and underfitting/bias. Because my data is somewhat noisy based on the arbitrary predictors, I selected a high ceiling for the number of boosting rounds (n_estimators) and balanced it with a low learning rate options (< 0.1) and max depth options (2,3,4). I also chose to test subsample as a hyperparameter to also reduce the chance of overfitting to too much data and to see if the model can produce consistent accurate results with faster training.
+I chose learning_rate, max_depth, and subsample as the parameters GridSearchCV will optimize. In addition to this, I also enabled early stopping in order to allow the model to stop once error no longer improves significantly, which will find the most efficient number of boosting rounds to complete. Number of trees/boosting rounds, learning rate, and max depth are the standard 3 hyperparameters to manipulate when trying to balance overfitting/variance and underfitting/bias. Because my data is somewhat noisy based on the arbitrary predictors, I selected a high ceiling for the number of boosting rounds (n_estimators) and balanced it with a lower learning rate options (< 0.1) and max depth options (2,3,4).
 
-I decided to hard code early stopping rounds to 50 because I reasoned that although our number of barons is somewhat noisy, it doesn't necessitate early stopping of much higher, and the options I selected for learning rate and max depth should account for the noise in the dataset.
+I also chose to test subsample as a hyperparameter to also reduce the chance of overfitting to too much data and to see if the model can produce consistent accurate results with faster training.
 
-Based on the three runs of GridSearchCV, using only the engineered features produces the best model by a very slight margin. The best run of the 'engineered_only' model beats the best 'raw-and-engineered' model by about $0.03$% in its CV RMSE $R^2$, which is not a large improvement, but is better nonetheless. The 'engineered_only' model also beat the 'raw_only' model by about $0.04$% in its CV RMSE.
+I set early stopping rounds to 50 because I reasoned that the problem doesn't necessitate early stopping higher than 50 because the options I selected for learning rate and max depth should account for the noise in the dataset.
+
+Based on the three runs of GridSearchCV, using only the engineered features produces the best model by a very slight margin. The best run of the 'engineered_only' model beats the best 'raw-and-engineered' model by about $0.03$% in its CV RMSE, which is not a large improvement, but is better nonetheless. The 'engineered_only' model also beat the 'raw_only' model by about $0.04$% in its CV RMSE. Thus the best hyperparameters are:
+- learning rate = 0.05
+- max_depth = 3
+- subsample = 0.8
+with 314 iterations (315 estimators).
+
+## Final results
+
+<iframe
+  src="assets/final.html"
+  width="300"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
+The model with the best hyperparameters resulted in:
+Final Train RMSE: 0.6358
+Final Test RMSE:  0.6454
+Final Train R^2:   0.2264
+Final Test R^2:   0.2208
+
+On the test set, the final RMSE predicts Barons with 0.01394635454 less error (Final: 0.6454 vs Baseline: 0.6593), and accounts for 3.4 percentage points more variance (Final: 22.08% vs Baseline: 18.67%). This is a very small improvement, but a small improvement nonetheless. Most likely, while some predictors do have a linear relationship with the number of Baron's scored, the some other important predictors have a non-linear relationship, and thus were not properly caught just with the linear regression model. Additionally, it is important to note that matches in League of Legends are volatile, and incorrect decisions can completely flip games, and early game leads can be lost easily. Thus, overall inaccuracy in the model makes sense, as the model attempts to predict final scores solely based on the early game state.
+
+
 
 ## Fairness Analysis
 
-To conduct fairness analysis, we will be comparing a team's side. We choose side because in-game, Baron pit (where baron spawns) sits on red side (the upper left corner of the map) with an open entrance towards blue side (the bottom left corner of the map) This allows for blue side to go to Baron more directly because the pit is walled off from red side, who have to walk around the wall to get to Baron. However, this wall also can benefit red side in niche cases, as the wall blocks vision on the red side, giving them the opportunity to make a sneaky play by sweeping in and stealing the kill credit of Baron.
+To conduct fairness analysis, we will be comparing a team's side. We choose side because in-game, Baron pit (where baron spawns) sits on red side (the upper left corner of the map) with an open entrance towards blue side (the bottom left corner of the map) This allows for blue side to go to Baron more directly because the pit is walled off from red side, who have to walk around the wall to get to Baron. However, this wall also can benefit red side in niche cases, as the wall blocks vision on the red side, giving them the opportunity to make a sneaky play by sweeping in and stealing the kill credit of Baron. Thus, my two groups will be teams on 'red' side vs teams on 'blue' side.
 
-Group X: Blue Side
+Null: There is no significant difference between the RMSE of teams that are on 'red' vs 'blue' side.
 
-Group Y: Red Side
+Alternative: There is a significant difference between the RMSE of teams that are 'red' vs 'blue' side.
+
+Test Statistic: RMSE
+
+Significance Level: 0.05
+
+Iterations = 1000
+
+Blue RMSE: 0.6401
+Red RMSE: 0.6505
+Observed Absolute difference: 0.0104
+p-value: 0.5620
+
+<iframe
+  src="assets/fairness.html"
+  width="300"
+  height="300"
+  frameborder="0"
+  style="display: block; margin: 0 auto;"
+></iframe>
+
+Our model is fair. Its RMSE is roughly the same for each side. Additionally, with a p-value greater than the 0.05 level, we can assume that the small difference in RMSE is not statistically significant and is instead due to random chance.
