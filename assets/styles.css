@@ -18,3 +18,12 @@ th, td {
   border: 1px solid #ddd;
   text-align: left;
 }
+iframe, img {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 95vw;
+  border: none;
+  margin: 1.5rem 0;
+}
