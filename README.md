@@ -172,7 +172,7 @@ Most columns in this dataset should be missing at random, as the 'gamelength' co
 
 <iframe
   src="assets/missingness.html"
-  width="600"
+  width="700"
   height="300"
   frameborder="0"
   style="display: block; margin: 0 auto;"
@@ -182,7 +182,19 @@ I conducted a two sample Kolmogorov-Smirnov test to analyze whether the 'goldat2
 
 ## Hypothesis Testing
 
-Given that our features in team_predictors are: ['killsat20','deathsat20','goldat20','golddiffat20','goldat25','golddiffat25','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+Given that our features in team_predictors are: 
+- 'killsat20'
+- 'deathsat20'
+- 'goldat20'
+- 'golddiffat20'
+- 'csat20'
+- 'assistsat20'
+- 'firsttothreetowers'
+- 'firstmidtower'
+- 'xpdiffat20'
+- 'firsttower'
+- 'xpat20'
+- 'heralds'
 
 I defined my hypotheses below:
 
@@ -199,8 +211,8 @@ I decided upon these hypotheses and test statistic because I want to be sure of 
 To test this hypothesis, I fit a linear regression model on the whole dataset and found the $R^2$ across 1000 instances where the number of Barons were shuffled. The observed $R^2$ sat at around 0.1802, and the p-value sat at 0.0000.
 
 <iframe
-  src="assets/missingness.html"
-  width="600"
+  src="assets/hypothesis_results.html"
+  width="700"
   height="300"
   frameborder="0"
   style="display: block; margin: 0 auto;"
@@ -218,8 +230,19 @@ Response Variable: 'barons' : Number of Barons a team finishes the game with.
 Evaluation Metric: RMSE and $R^2$
 I decided upon RMSE and $R^2$ because our problem is a regression problem, and gives us an error metric directly in units of number of Barons. I chose $R^2$ because it provides context on the amount of variance explained by the models, and reveals how much variance the model explains with the given predictors.
 
-Once again, we have only selected predictors that we would be aware of by the 20 minute mark, which is by the time Baron first spawns. These predictors are defined in team_predictors as:
-['killsat20','deathsat20','goldat20','golddiffat20','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+Once again, we have only selected predictors that we would be aware of by the 20 minute mark, which is by the time Baron first spawns. As mentioned above, these predictors are defined in team_predictors as:
+- 'killsat20'
+- 'deathsat20'
+- 'goldat20'
+- 'golddiffat20'
+- 'csat20'
+- 'assistsat20'
+- 'firsttothreetowers'
+- 'firstmidtower'
+- 'xpdiffat20'
+- 'firsttower'
+- 'xpat20'
+- 'heralds'
 
 I also dropped out games that lasted less than 20 minutes, since Baron did not spawn at all. Imputing a value would create impossible values when a game never reached the 20 minute mark. This left is us with a dataset with 
 
@@ -227,7 +250,8 @@ I also dropped out games that lasted less than 20 minutes, since Baron did not s
 
 For a baseline model, I ran another linear regression model, this time splitting the entire dataset into train and test sets. The training set contains 80% of the data, while the testing set contains 20% of the data. I created a pipeline that first imputed missing values with the median, then fit a linear regression model on the X_train. Afterwards, I found the naive baseline and calculated the necessary evaluation metrics below.
 
-Predictors used: ['killsat20','deathsat20','goldat20','golddiffat20','csat20','assistsat20','firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
+Predictors used: ['killsat20','deathsat20','goldat20','golddiffat20','csat20','assistsat20',
+ 'firsttothreetowers','firstmidtower','xpdiffat20','firsttower','xpat20','heralds']
 9 quantitative predictors
 3 qualitative binary predictors
 - These binary predictors were encoded 1 for yes, 0 for no
@@ -242,7 +266,7 @@ Overall, this model does not perform too well. The low $R^2$ is understandable, 
 
 <iframe
   src="assets/baseline_residuals.html"
-  width="500"
+  width="700"
   height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
@@ -288,7 +312,7 @@ with 314 iterations (315 estimators).
 
 <iframe
   src="assets/final.html"
-  width="500"
+  width="700"
   height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
@@ -325,7 +349,7 @@ p-value: 0.5620
 
 <iframe
   src="assets/fairness.html"
-  width="500"
+  width="800"
   height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
