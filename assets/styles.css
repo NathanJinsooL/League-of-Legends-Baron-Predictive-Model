@@ -3,3 +3,18 @@
   justify-content: center;
   margin: 1.5rem 0;
 }
+table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+th, td {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}

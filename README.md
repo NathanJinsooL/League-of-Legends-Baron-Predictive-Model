@@ -76,8 +76,8 @@ Team Summaries Dataset:
 
 <iframe
   src="assets/univariate analyses/player_killsat20_distr.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
@@ -86,8 +86,8 @@ Above is a graph that shows us the distribution of kills players earn by 20 minu
 
 <iframe
   src="assets/univariate analyses/team_goldddiffat20_distr.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
@@ -98,8 +98,8 @@ The graph above shows us the distribution of gold differences at 20 minutes acro
 
 <iframe
   src="assets/bivariate analyses/baron_gold20.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
@@ -108,8 +108,8 @@ The graph above categorizes players into groups based on their team's total numb
 
 <iframe
   src="assets/bivariate analyses/baron_teamgolddiff20.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
@@ -172,7 +172,7 @@ Most columns in this dataset should be missing at random, as the 'gamelength' co
 
 <iframe
   src="assets/missingness.html"
-  width="300"
+  width="600"
   height="300"
   frameborder="0"
   style="display: block; margin: 0 auto;"
@@ -242,8 +242,8 @@ Overall, this model does not perform too well. The low $R^2$ is understandable, 
 
 <iframe
   src="assets/baseline_residuals.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
@@ -288,8 +288,8 @@ with 314 iterations (315 estimators).
 
 <iframe
   src="assets/final.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
@@ -325,8 +325,8 @@ p-value: 0.5620
 
 <iframe
   src="assets/fairness.html"
-  width="300"
-  height="300"
+  width="500"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
