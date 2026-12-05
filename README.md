@@ -213,7 +213,7 @@ To test this hypothesis, I fit a linear regression model on the whole dataset an
 <iframe
   src="assets/hypothesis_results.html"
   width="700"
-  height="300"
+  height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
