@@ -349,7 +349,7 @@ p-value: 0.5620
 
 <iframe
   src="assets/fairness.html"
-  width="800"
+  width="100%"
   height="500"
   frameborder="0"
   style="display: block; margin: 0 auto;"

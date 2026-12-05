@@ -18,12 +18,13 @@ th, td {
   border: 1px solid #ddd;
   text-align: left;
 }
-iframe, img {
-  display: block;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 95vw;
-  border: none;
-  margin: 1.5rem 0;
+iframe {
+  display: block !important;
+  position: relative !important;
+  width: min(900px, 95vw) !important;
+  max-width: none !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  border: none !important;
+  margin: 1.5rem 0 !important;
 }
